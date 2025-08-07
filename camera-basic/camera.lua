@@ -7,8 +7,10 @@ function camera.newVector(x, y)
         normalize = function(self)
             local magnitude = math.sqrt((self.x) * (self.x) + (self.y) * (self.y))
 
-            self.x = self.x / magnitude
-            self.y = self.y / magnitude
+            if magnitude > 0 then
+                self.x = self.x / magnitude
+                self.y = self.y / magnitude
+            end
         end,
     }
 end
@@ -21,7 +23,7 @@ function camera.newCamera(position)
         end,
         apply = function(self, draw)
             love.graphics.push()
-            love.graphics.translate(-self.position.x, -self.position.y)
+            love.graphics.translate(-self.position.x + screenWidth / 2, -self.position.y + screenHeight / 2)
             draw()
             love.graphics.pop()
         end
